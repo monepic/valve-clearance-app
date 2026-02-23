@@ -1,0 +1,62 @@
+.engine-diagram {
+  font-family: Arial, sans-serif;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+}
+
+.title-text {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cylinder-rect {
+  fill: none;
+  stroke: #666;
+  stroke-width: 1;
+}
+
+.cylinder-label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.valve-circle {
+  stroke: #333;
+  stroke-width: 1;
+}
+
+.valve-circle.intake {
+  fill: #e0e8ff; /* Light blue for intake */
+}
+
+.valve-circle.exhaust {
+  fill: #ffe0e0; /* Light red for exhaust */
+}
+
+.valve-label {
+  font-size: 12px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.spec-text {
+  font-size: 10px;
+  fill: #555;
+  pointer-events: none;
+}
+
+.clearance-input {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  text-align: center;
+  font-size: 12px;
+  box-sizing: border-box; /* Important for foreignObject layout */
+  padding: 2px;
+}
+
+.clearance-input.out-of-spec {
+  background-color: #ffcccc;
+  font-weight: bold;
+  color: #a00;
+}
