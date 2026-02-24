@@ -3,3 +3,22 @@
   margin: 2rem auto;
   text-align: center;
 }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.print-button,
+.clear-button {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.clear-button {
+  background-color: #fdd;
+  border-color: #f88;
+}

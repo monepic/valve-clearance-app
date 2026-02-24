@@ -1,34 +1,39 @@
 import React from 'react';
-import { CylinderConfig } from '../types';
+import type { CylinderConfig, ValveMeasurement } from '../types';
 import { Valve } from './Valve';
+import { SIZES } from '../config/layoutConstants';
 
 interface CylinderProps {
   x: number;
   y: number;
   cylinderIndex: number;
   config: CylinderConfig;
-  measurements: Record<number, string>;
-  onClearanceChange: (valveIndex: number, value: string) => void;
+  measurements: Record<number, ValveMeasurement>;
+  onMeasurementChange: (valveIndex: number, field: keyof ValveMeasurement, value: string) => void;
 }
 
-export const Cylinder: React.FC<CylinderProps> = ({ x, y, cylinderIndex, config, measurements, onClearanceChange }) => {
+export const Cylinder: React.FC<CylinderProps> = ({ x, y, cylinderIndex, config, measurements, onMeasurementChange }) => {
   return (
     <g transform={`translate(${x}, ${y})`}>
-      <rect x="0" y="0" width="200" height="150" className="cylinder-rect" />
-      <text x="100" y="20" textAnchor="middle" className="cylinder-label">
+      <text x={SIZES.CYLINDER_CENTER_X} y={SIZES.CYLINDER_LABEL_Y} textAnchor="middle" className="cylinder-label">
         Cylinder #{cylinderIndex + 1}
       </text>
-      {config.valves.map((valveSpec, valveIndex) => (
-        <Valve
-          key={valveIndex}
-          // Simple layout: position valves in a grid
-          x={50 + (valveIndex % 2) * 100}
-          y={valveIndex < 2 ? 60 : 110}
-          spec={valveSpec}
-          measuredValue={measurements[valveIndex] || ''}
-          onChange={(value) => onClearanceChange(valveIndex, value)}
-        />
-      ))}
+      <circle cx={SIZES.CYLINDER_CENTER_X} cy={SIZES.CYLINDER_CENTER_Y} r={SIZES.CYLINDER_RADIUS} className="cylinder-rect" />
+      {config.valves.map((valveSpec, valveIndex) => {
+        const isRightSide = valveIndex % 2 !== 0;
+        return (
+          <Valve
+            key={valveIndex}
+            // Simple layout: position valves in a grid
+            x={isRightSide ? SIZES.VALVE_COL_X_RIGHT : SIZES.VALVE_COL_X_LEFT}
+            y={valveSpec.type === 'exhaust' ? SIZES.VALVE_ROW_Y_EX : SIZES.VALVE_ROW_Y_IN}
+            spec={valveSpec}
+            measurement={measurements[valveIndex] || { clearance: '', currentShim: '' }}
+            onChange={(field, value) => onMeasurementChange(valveIndex, field, value)}
+            tablePosition={isRightSide ? 'right' : 'left'}
+          />
+        );
+      })}
     </g>
   );
 };
